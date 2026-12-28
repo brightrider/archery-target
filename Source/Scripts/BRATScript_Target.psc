@@ -43,4 +43,10 @@ Event OnActivate(ObjectReference akActionRef)
     posZ = offZ
 
     dummyRight.MoveTo(Self, posX, posY, posZ)
+
+    PushActorAway(npc, 0.0)
+    npc.SetActorValue("Paralysis", 1.0)
+
+    Game.AddHavokBallAndSocketConstraint(npc, "NPC L Foot [Lft ]", dummyLeft, "AttachDummy")
+    Game.AddHavokBallAndSocketConstraint(npc, "NPC R Foot [Rft ]", dummyRight, "AttachDummy")
 EndEvent
